@@ -52,13 +52,6 @@ TerraVision AI is the collaborative achievement of an interdisciplinary engineer
 
 ### Detailed Engineering Contributions
 
-#### 🔹 Ghani Abdul Rehman Khan
-*Lead Software Engineer & Deep Learning Systems Architect*
-* **Asynchronous ML Inference Serving:** Architected high-throughput FastAPI endpoints in Python with synchronized thread-safe execution locks to manage non-blocking model evaluation.
-* **6-Channel Tensor Fusion Pipeline:** Built the server data processing pipelines that perform LANCZOS high-order spatial normalization and channel-wise stacking `(1, 256, 256, 6)`.
-* **System Hardening & Security:** Implemented binary magic-byte MIME validation, PIL decompression bomb countermeasures, per-IP rate limiting via SlowAPI, and dynamic CORS security policies.
-* **Backend Systems & Deployment:** Engineered the backend architecture, model-serving integration, and production deployment pipeline connecting the application to the inference engine.
-
 #### 🔹 Mahnoor Kalsoom
 *Lead Application & UI Engineer, Computer Vision & Remote Sensing AI Research Engineer*
 * **Full-Stack Application Architecture:** Engineered the modern Next.js 16 (React 19, TypeScript) client application with Turbopack bundling and responsive mobile-first views.
@@ -68,6 +61,13 @@ TerraVision AI is the collaborative achievement of an interdisciplinary engineer
 * **Sentinel-1 SAR Telemetry Research:** Curated and preprocessed multi-temporal Earth Observation datasets from the S1GFloods benchmark, pairing pre-event baselines with post-event flood captures.
 * **Loss Function & Hyperparameter Convergence:** Formulated a hybrid loss function combining Dice Loss and Weighted Binary Cross-Entropy (BCE) to tackle extreme class imbalances in sparse flood zones.
 * **Empirical Validation:** Conducted comprehensive model evaluation, achieving **0.9249 IoU**, **0.9582 Precision**, and **0.9637 Recall** across diverse global flood topographies.
+
+#### 🔹 Ghani Abdul Rehman Khan
+*Lead Software Engineer & Deep Learning Systems Architect*
+* **Asynchronous ML Inference Serving:** Architected high-throughput FastAPI endpoints in Python with synchronized thread-safe execution locks to manage non-blocking model evaluation.
+* **6-Channel Tensor Fusion Pipeline:** Built the server data processing pipelines that perform LANCZOS high-order spatial normalization and channel-wise stacking `(1, 256, 256, 6)`.
+* **System Hardening & Security:** Implemented binary magic-byte MIME validation, PIL decompression bomb countermeasures, per-IP rate limiting via SlowAPI, and dynamic CORS security policies.
+* **Backend Systems & Deployment:** Engineered the backend architecture, model-serving integration, and production deployment pipeline connecting the application to the inference engine.
 
 ---
 
