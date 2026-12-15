@@ -142,18 +142,21 @@ TerraVision_AI/
 ├── docs/                          # Architecture specifications & API references
 ├── .env.example                   # Environment configuration template
 └── .gitignore                     # Git tracking and binary exclusion rules
-🚀 Quick Start
-Prerequisites
+```
 
-    Python: 3.10 or 3.11
+---
 
-    Node.js: 20.x or higher (with npm)
+## 🚀 Quick Start
 
-    Model Binary: backend/models/flood_unet_final.keras
+### Prerequisites
 
-1. Backend Setup (FastAPI & TensorFlow)
-Bash
+- **Python:** 3.10 or 3.11
+- **Node.js:** 20.x or higher (with npm)
+- **Model Binary:** `backend/models/flood_unet_final.keras`
 
+### 1. Backend Setup (FastAPI & TensorFlow)
+
+```bash
 # Navigate to the backend directory
 cd backend
 
@@ -174,20 +177,18 @@ copy ..\.env.example .env     # Windows
 
 # Launch the FastAPI inference server
 uvicorn app.main:app --reload --port 8000
+```
 
-    Live Server: http://localhost:8000
+- **Live Server:** http://localhost:8000
+- **Interactive Swagger UI:** http://localhost:8000/docs
+- **Redoc Documentation:** http://localhost:8000/redoc
+- **Health Check Probe:** http://localhost:8000/api/v1/health
 
-    Interactive Swagger UI: http://localhost:8000/docs
-
-    Redoc Documentation: http://localhost:8000/redoc
-
-    Health Check Probe: http://localhost:8000/api/v1/health
-
-2. Frontend Setup (Next.js 16 & Turbopack)
+### 2. Frontend Setup (Next.js 16 & Turbopack)
 
 In a separate terminal:
-Bash
 
+```bash
 # Navigate to the frontend directory
 cd frontend
 
@@ -196,24 +197,30 @@ npm install
 
 # Launch Next.js development server
 npm run dev
+```
 
-    Web Portal: http://localhost:3000
+- **Web Portal:** http://localhost:3000
+- **Flood Analysis Engine:** http://localhost:3000/analyze
+- **Engineering Team:** http://localhost:3000/team
 
-    Flood Analysis Engine: http://localhost:3000/analyze
+---
 
-    Engineering Team: http://localhost:3000/team
+## 📡 API Specification
 
-📡 API Specification
-POST /api/v1/analyze
+### `POST /api/v1/analyze`
 
 Submits a paired multi-temporal satellite scene for neural flood segmentation.
-Request (multipart/form-data)
-Parameter	Type	Format	Restrictions
-pre_flood_image	File	Binary	JPEG, PNG, WEBP, TIFF (≤10 MB)
-post_flood_image	File	Binary	JPEG, PNG, WEBP, TIFF (≤10 MB)
-Response (application/json)
-JSON
 
+#### Request (`multipart/form-data`)
+
+| Parameter | Type | Format | Restrictions |
+| :--- | :--- | :--- | :--- |
+| `pre_flood_image` | File | Binary | JPEG, PNG, WEBP, TIFF (≤10 MB) |
+| `post_flood_image` | File | Binary | JPEG, PNG, WEBP, TIFF (≤10 MB) |
+
+#### Response (`application/json`)
+
+```json
 {
   "analysis_id": "3859cebb-800d-4024-8957-9e72bb1ddcec",
   "mask_b64": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhm...",
@@ -226,40 +233,37 @@ JSON
   "processing_time_ms": 1845.2,
   "model_version": "1.0.0"
 }
+```
 
-☁️ Deployment Guide (Vercel & Docker)
-Frontend Deployment on Vercel
+---
+
+## ☁️ Deployment Guide (Vercel & Docker)
+
+### Frontend Deployment on Vercel
 
 The frontend is built using Next.js 16 and is pre-configured for direct Vercel deployment with zero folder restructuring:
 
-    Push your repository to GitHub:
-    Bash
+1. Push your repository to GitHub:
 
-    git push origin main
+   ```bash
+   git push origin main
+   ```
 
-    Log into Vercel and click "Add New Project" → "Import Git Repository".
+2. Log into Vercel and click "Add New Project" → "Import Git Repository".
+3. Select `Mahnoor-Kalsoom/TerraVision_AI`.
+4. In the "Configure Project" screen:
+   - Find the **Root Directory** setting.
+   - Click **Edit** and set it to: `frontend`
+   - Framework Preset will automatically detect Next.js.
+5. Under **Environment Variables**, add:
+   - `NEXT_PUBLIC_API_URL`: Your deployed backend URL (e.g. https://your-terravision-backend.onrender.com or Railway/Koyeb).
+6. Click **Deploy**. Vercel will build and host the frontend on a custom `*.vercel.app` domain.
 
-    Select Mahnoor-Kalsoom/TerraVision_AI.
-
-    In the "Configure Project" screen:
-
-        Find the Root Directory setting.
-
-        Click Edit and set it to: frontend
-
-        Framework Preset will automatically detect Next.js.
-
-    Under Environment Variables, add:
-
-        NEXT_PUBLIC_API_URL: Your deployed backend URL (e.g. https://your-terravision-backend.onrender.com or Railway/Koyeb).
-
-    Click Deploy. Vercel will build and host the frontend on a custom *.vercel.app domain.
-
-Backend Deployment (Docker / Cloud VM)
+### Backend Deployment (Docker / Cloud VM)
 
 The backend can be packaged into a standard container for deployment on Render, Railway, Fly.io, or AWS ECS:
-Dockerfile
 
+```dockerfile
 FROM python:3.10-slim
 
 WORKDIR /app
@@ -270,21 +274,23 @@ COPY backend/app ./app
 COPY backend/models ./models
 
 ENV MODEL_PATH=models/flood_unet_final.keras
-ENV ALLOWED_ORIGINS=[https://your-project.vercel.app](https://your-project.vercel.app)
+ENV ALLOWED_ORIGINS=https://your-project.vercel.app
 
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
 
-🔒 Security & Data Integrity
+---
 
-    Magic Byte Verification: Verifies raw binary headers of uploaded images to prevent file extension spoofing.
+## 🔒 Security & Data Integrity
 
-    Decompression Bomb Defense: Enforces strict pixel dimension ceilings to prevent memory exhaustion attacks.
+- **Magic Byte Verification:** Verifies raw binary headers of uploaded images to prevent file extension spoofing.
+- **Decompression Bomb Defense:** Enforces strict pixel dimension ceilings to prevent memory exhaustion attacks.
+- **Thread-Safe Model Execution:** Wraps neural inference within thread synchronization locks to ensure concurrency safety.
+- **Rate Throttling:** Protected by SlowAPI rate limiters (default: 10 requests/minute per client IP).
 
-    Thread-Safe Model Execution: Wraps neural inference within thread synchronization locks to ensure concurrency safety.
+---
 
-    Rate Throttling: Protected by SlowAPI rate limiters (default: 10 requests/minute per client IP).
-
-📜 Ethical Use & Academic Disclaimer
+## 📜 Ethical Use & Academic Disclaimer
 
 TerraVision AI was developed for environmental remote sensing research, hackathon competition evaluation, and academic disaster assessment. Automated neural network predictions are subject to edge conditions such as steep topography, cloud shadow, and radar speckle noise. Do not use this system as the sole operational decision maker during live disaster evacuations without corroboration from ground hydrological sensors and civil defense authorities.
