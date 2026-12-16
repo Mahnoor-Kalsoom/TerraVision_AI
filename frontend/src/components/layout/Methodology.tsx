@@ -90,9 +90,9 @@ export function Methodology() {
                         </thead>
                         <tbody className="divide-y divide-slate-800/60">
                             {[
-                                { metric: "Flood IoU (Jaccard Index)", value: "0.9249", note: "Strong overlap precision on inundated surface water" },
-                                { metric: "Positive Detection Precision", value: "0.9582", note: "Minimizes false alarms on wet soil and shadows" },
-                                { metric: "True Positive Recall Sensitivity", value: "0.9637", note: "Captures 96.3%+ of actual floodwater pixels" },
+                                { metric: "Flood IoU (Jaccard Index)", value: "0.9241", note: "Strong overlap precision on inundated surface water" },
+                                { metric: "Positive Detection Precision", value: "0.9589", note: "Minimizes false alarms on wet soil and shadows" },
+                                { metric: "True Positive Recall Sensitivity", value: "0.9622", note: "Captures 96.2%+ of actual floodwater pixels" },
                                 { metric: "Input Tensor Shape", value: "(1, 256, 256, 6)", note: "Batch size × Height × Width × Multi-temporal bands" },
                                 { metric: "Output Mask Shape", value: "(1, 256, 256, 1)", note: "Binary single-channel segmentation mask" },
                                 { metric: "Sigmoid Confidence Threshold", value: "0.5000", note: "Optimal F1 balance cutoff point" },

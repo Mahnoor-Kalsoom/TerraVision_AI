@@ -49,7 +49,7 @@ const teamMembers = [
             "Synthetic Aperture Radar (SAR) Telemetry & Sentinel-1 Data Fusion",
             "Multi-Scale Skip Connections & High-Frequency Boundary Preservation",
             "Custom Loss Functions (Combined Dice Loss & Weighted BCE)",
-            "Empirical Model Validation (0.9249 IoU, 0.9582 Precision, 0.9637 Recall)",
+            "Empirical Model Validation (0.9241 IoU, 0.9589 Precision, 0.9622 Recall)",
             "Global Flood Dataset Curation & Hyperparameter Convergence Optimization",
         ],
         icon: BrainCircuit,

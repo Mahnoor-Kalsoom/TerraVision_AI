@@ -13,7 +13,7 @@ export function Footer() {
                     <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         <span className="font-bold text-amber-300">NASA Earth Observation & Disaster Intelligence Notice: </span>
                         TerraVision AI is designed for remote sensing research, hackathon evaluation, and educational flood assessment.
-                        Model accuracy metrics (IoU 0.9249, Precision 0.9582, Recall 0.9637) were validated on the S1GFloods dataset test split.
+                        Model accuracy metrics (IoU 0.9241, Precision 0.9589, Recall 0.9622) were validated on the S1GFloods dataset test split.
                         Operational emergency deployments should always corroborate automated AI masks with ground-truth hydrological sensors and GIS emergency teams.
                     </div>
                 </div>

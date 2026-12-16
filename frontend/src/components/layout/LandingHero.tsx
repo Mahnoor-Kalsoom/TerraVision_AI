@@ -58,9 +58,9 @@ export function LandingHero() {
                 {/* Key Benchmark Stats Strip */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-16">
                     {[
-                        { label: "Flood IoU Metric", value: "0.9249", subtitle: "Intersection over Union" },
-                        { label: "Detection Precision", value: "0.9582", subtitle: "True positive rate" },
-                        { label: "Recall Sensitivity", value: "0.9637", subtitle: "Total flood detection" },
+                        { label: "Flood IoU Metric", value: "0.9241", subtitle: "Intersection over Union" },
+                        { label: "Detection Precision", value: "0.9589", subtitle: "True positive rate" },
+                        { label: "Recall Sensitivity", value: "0.9622", subtitle: "Total flood detection" },
                         { label: "Inference Latency", value: "< 2.0s", subtitle: "On CPU / GPU batch" },
                     ].map(({ label, value, subtitle }) => (
                         <div

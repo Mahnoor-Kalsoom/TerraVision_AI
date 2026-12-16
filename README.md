@@ -60,7 +60,7 @@ TerraVision AI is the collaborative achievement of an interdisciplinary engineer
 * **Convolutional Neural Network Design:** Formulated and trained the symmetric encoder-decoder U-Net architecture with multi-scale skip connections to preserve high-frequency geographic boundaries.
 * **Sentinel-1 SAR Telemetry Research:** Curated and preprocessed multi-temporal Earth Observation datasets from the S1GFloods benchmark, pairing pre-event baselines with post-event flood captures.
 * **Loss Function & Hyperparameter Convergence:** Formulated a hybrid loss function combining Dice Loss and Weighted Binary Cross-Entropy (BCE) to tackle extreme class imbalances in sparse flood zones.
-* **Empirical Validation:** Conducted comprehensive model evaluation, achieving **0.9249 IoU**, **0.9582 Precision**, and **0.9637 Recall** across diverse global flood topographies.
+* **Empirical Validation:** Conducted comprehensive model evaluation, achieving **0.9241 IoU**, **0.9589 Precision**, and **0.9622 Recall** across diverse global flood topographies.
 
 #### 🔹 Ghani Abdul Rehman Khan
 *Lead Software Engineer & Deep Learning Systems Architect*
@@ -88,9 +88,9 @@ The model was trained and rigorously evaluated on the **S1GFloods** benchmark da
 
 | Metric | Measured Score | Evaluation Significance |
 | :--- | :---: | :--- |
-| **Flood IoU (Jaccard Index)** | `0.9249` | High intersection-over-union across complex inundated land cover |
-| **Positive Detection Precision** | `0.9582` | Suppresses false alarms from shadows, moist soil, and dark asphalt |
-| **True Positive Recall (Sensitivity)** | `0.9637` | Successfully captures 96.3%+ of all actual inundated water bodies |
+| **Flood IoU (Jaccard Index)** | `0.9241` | High intersection-over-union across complex inundated land cover |
+| **Positive Detection Precision** | `0.9589` | Suppresses false alarms from shadows, moist soil, and dark asphalt |
+| **True Positive Recall (Sensitivity)** | `0.9622` | Successfully captures 96.2%+ of all actual inundated water bodies |
 | **Input Tensor Shape** | `(1, 256, 256, 6)` | Batch size × Height × Width × Multi-temporal channels |
 | **Output Mask Shape** | `(1, 256, 256, 1)` | Calibrated single-channel binary flood probability mask |
 | **Sigmoid Decision Threshold** | `0.5000` | Statistically calibrated threshold balancing precision and recall |

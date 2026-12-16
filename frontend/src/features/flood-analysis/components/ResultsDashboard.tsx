@@ -150,7 +150,7 @@ export function ResultsDashboard({
                             The generated mask is exactly {result.width} × {result.height} pixels, matching the input spatial dimensions for satellite tile analysis.
                         </p>
                         <div className="text-xs border-t border-border/40 pt-3 text-muted-foreground/80">
-                            * Model evaluation: S1GFloods validation IoU 0.9249, Precision 0.9582, Recall 0.9637.
+                            * Model evaluation: S1GFloods test IoU 0.9241, Precision 0.9589, Recall 0.9622.
                         </div>
                     </div>
                 </div>
